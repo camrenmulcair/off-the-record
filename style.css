@@ -514,3 +514,6 @@ html:not(.js) .gn .ribbon{opacity:1;transform:none}
 @keyframes cyglitch{0%{transform:translateX(6px);text-shadow:-4px 0 #ff2d55,4px 0 #00e5ff}50%{transform:translateX(-5px);text-shadow:4px 0 #ff2d55,-4px 0 #00e5ff}100%{transform:none}}
 html:not(.js) .cyintro .oct,html:not(.js) .cyintro .sub,html:not(.js) .cyintro .go{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.cyintro .rain,.cyintro .big,.cyintro .go{animation:none!important}.cyintro .oct,.cyintro .sub,.cyintro .go{opacity:1;transform:none;transition:none}}
+
+/* a Breaking story can also be tagged with its section */
+.tag.dm{background:#fde7ea;color:#c8243b}.brk .tag.dm{background:transparent;color:#ff5a70;box-shadow:inset 0 0 0 1.5px #ff5a70}

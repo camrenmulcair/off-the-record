@@ -19,13 +19,13 @@
     $$('.fl').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     $$('.ibody > *').forEach(function(el){
       var ef=el.dataset.f;
-      el.classList.toggle('is-hidden', f!=='all' && ef!==f);
+      el.classList.toggle('is-hidden', f!=='all' && ef!==f && el.dataset.f2!==f);
       if(f!=='all') el.classList.add('in');
     });
     $$('.issue').forEach(function(a){var any=$$('.ibody > [data-f]:not(.is-hidden)',a).length;a.classList.toggle('is-hidden',f!=='all'&&!any)});
     $('#announce').textContent=f==='all'?'Showing every section':'Showing '+b.textContent+' only';
     if(window.ScrollTrigger)ScrollTrigger.refresh();
-    var first=f==='all'?null:$('.ibody > [data-f="'+f+'"]:not(.is-hidden)');
+    var first=f==='all'?null:$('.ibody > [data-f="'+f+'"]:not(.is-hidden), .ibody > [data-f2="'+f+'"]:not(.is-hidden)');
     if(first){var y=first.getBoundingClientRect().top+scrollY-120;
       if(window.otrLenis)window.otrLenis.scrollTo(y,{duration:.8});else scrollTo({top:y,behavior:'smooth'})}
   })});

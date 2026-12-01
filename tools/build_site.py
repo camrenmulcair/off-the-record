@@ -146,7 +146,12 @@ def issue_block(n, week, latest):
             STORYCOUNT[n] = STORYCOUNT.get(n, 0) + 1
             label = 'BREAKING' if f == 'breaking' else sec.upper()
             color = {'breaking': '#141416', 'foreign': '#d97706', 'domestic': '#e5384f', 'markets': '#8e3fa6', 'circus': '#0f8b8d', 'good': '#1a7fd4'}.get(f, '#6b6e78')
-            el.insert(0, BeautifulSoup(f'<span class="ftab" style="--tab:{color}" aria-hidden="true">FILE {STORYCOUNT[n]:02d}{'' if f=='breaking' else ' · '+html.escape(label)}</span>', 'html.parser'))
+            # a Breaking story can also carry its section (data-sec="Domestic"): tab label + second filter
+            bsec = el.get('data-sec') if f == 'breaking' else None
+            if bsec:
+                el['data-f2'] = SEC_FILTER.get(bsec, 'other')
+            tlabel = (' · ' + html.escape(bsec.upper()) if bsec else '') if f == 'breaking' else ' · ' + html.escape(label)
+            el.insert(0, BeautifulSoup(f'<span class="ftab" style="--tab:{color}" aria-hidden="true">FILE {STORYCOUNT[n]:02d}{tlabel}</span>', 'html.parser'))
             el['class'] = cls + ['reveal']
             h.name = 'h3' if 'brk' in cls else 'h4'
             h['class'] = ['hl']
