@@ -84,16 +84,24 @@
         x.classList.add('revealed');
         $$('.rbar', x).forEach(function (b) { b.remove(); }); // redaction bars: show the text now
       });
-      var y = Math.max(0, absTop(el) - barH() - 24);
+      var marks = red != null && red !== false ? $$('mark.fx[data-fx="' + red + '"]', el) : [];
+      $$('mark.fx.on').forEach(function (m) { m.classList.remove('on'); });
+      var aim = marks[0] || el;
+      // a wrong sentence sits low on screen, so a stacked card sliding over can't cover it
+      var y = Math.max(0, marks[0] ? Math.min(absTop(aim) - window.innerHeight + 300, absTop(el) - (parseInt(el.style.top, 10) || 64)) : absTop(aim) - barH() - 24); // never past the point where the next card slides over
       if (window.otrLenis) window.otrLenis.scrollTo(y, { duration: 0.9 });
       else window.scrollTo({ top: y, behavior: 'smooth' });
-      var cls = red ? 'flash-red' : 'flash';
-      $$('.wrong-hl').forEach(function (w) { w.classList.remove('wrong-hl'); });
-      el.classList.remove(cls);
-      void el.offsetWidth; // restart the animation if it is already playing
-      el.classList.add(cls);
-      if (red) el.classList.add('wrong-hl'); // stays red (with a FUCKED IT stamp) until the next jump
-      setTimeout(function () { el.classList.remove(cls); }, 2100);
+      if (marks.length) {
+        // only the wrong sentences go red (with a FUCKED IT tag), and stay red until the next jump
+        marks.forEach(function (m, i) { m.classList.add('on'); if (i === 0) m.classList.add('first'); });
+        // the stamps step aside for a few seconds so they don't cover the tag
+        $$('.fab').forEach(function (f) { f.classList.add('away'); setTimeout(function () { f.classList.remove('away'); }, 3500); });
+      } else {
+        el.classList.remove('flash');
+        void el.offsetWidth; // restart the animation if it is already playing
+        el.classList.add('flash');
+        setTimeout(function () { el.classList.remove('flash'); }, 2100);
+      }
       history.replaceState(null, '', '#' + id);
     }, delay == null ? 350 : delay);
   }
@@ -307,7 +315,7 @@
     var jid = jl ? jumpable(jl.getAttribute('href')) : null;
     if (jid) {
       e.preventDefault(); e.stopPropagation();
-      jumpTo(jid, null, !!jl.closest('#fucked'));
+      jumpTo(jid, null, jl.closest('#fucked') ? jl.getAttribute('data-fx') : null);
       return;
     }
     var a = e.target && e.target.closest ? e.target.closest('a[href^="#issue-"]') : null;

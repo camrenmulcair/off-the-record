@@ -215,12 +215,17 @@ body.v-stand #reactions,body.v-stand .controls,body.v-doom #reactions,body.v-one
 .fucked .f-orig{background:#fde7ea;color:#b0283c}
 .fucked .f-real{background:#111216;color:#fff}
 .fucked .fsrc{display:block;font-size:11.5px;color:#8a8d96;margin-top:5px}
-.fcred{font-family:MONO,monospace;font-weight:700;font-size:11px;letter-spacing:1.5px;color:#c8243b;text-align:right;margin:8px 0 0;text-transform:uppercase}
-/* the take you jumped to goes red, with a stamp, and stays red */
-.flash-red{animation:wrongflash 1.8s ease-out}
-.wrong-hl{outline:3px solid #c8243b!important;outline-offset:4px;border-radius:12px}
-.wrong-hl::after{content:"FUCKED IT";position:absolute;right:16px;top:-15px;z-index:12;border:2.5px solid #c8243b;color:#c8243b;background:rgba(255,255,255,.9);
-  font-family:MONO,monospace;font-weight:700;font-size:12px;letter-spacing:2px;padding:3px 8px;border-radius:4px;transform:rotate(-8deg);pointer-events:none}
+.fhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-right:44px}.fhead h2{margin:0}
+.fcred{font-family:MONO,monospace;font-weight:700;font-size:10.5px;line-height:1.35;letter-spacing:1.2px;color:#c8243b;text-transform:uppercase;transform:rotate(3deg)}
+.fdrawer .sub{margin-top:10px}
+/* only the sentences I got wrong go red, with a FUCKED IT tag on the first one */
+mark.fx{background:none;color:inherit;font:inherit;padding:0}
+mark.fx.on{background:rgba(229,56,79,.22);box-shadow:0 0 0 2px rgba(200,36,59,.55);border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:fxflash 1.6s ease-out}
+mark.fx.on.first::before{content:"FUCKED IT";display:inline-block;margin:0 6px 0 2px;vertical-align:2px;white-space:nowrap;border:2px solid #c8243b;color:#c8243b;background:#fff;
+  font-family:MONO,monospace;font-style:normal;font-weight:700;font-size:10.5px;letter-spacing:1.6px;line-height:1;padding:3px 6px;border-radius:3px;transform:rotate(-4deg)}
+.brk mark.fx.on{background:rgba(255,90,112,.4);box-shadow:0 0 0 2px #ff5a70}
+@keyframes fxflash{0%,35%{background:rgba(229,56,79,.6)}100%{background:rgba(229,56,79,.22)}}
+@media (prefers-reduced-motion:reduce){mark.fx.on{animation:none}}
 @keyframes wrongflash{0%,30%{background:#fde0e4;box-shadow:0 0 0 6px #fde0e4}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 @media (prefers-reduced-motion:reduce){.flash-red{animation:none}}
 @media (prefers-color-scheme:dark){
@@ -228,5 +233,5 @@ body.v-stand #reactions,body.v-stand .controls,body.v-doom #reactions,body.v-one
   .fab-l .fab-ck{background:#ff6b7f;color:#0e0f12}
   .fdrawer h2{color:#ff6b7f;border-color:#ff6b7f}
   .fucked .ft{color:#a9acb6}.fucked .f-orig{background:#3b1a20;color:#ff9aa8}.fucked .f-real{background:#eceef2;color:#111216}
-  .wrong-hl::after{background:rgba(26,27,32,.92);color:#ff6b7f;border-color:#ff6b7f}.wrong-hl{outline-color:#ff6b7f!important}
+  mark.fx.on.first::before{background:#1a1b20;color:#ff6b7f;border-color:#ff6b7f}
 }

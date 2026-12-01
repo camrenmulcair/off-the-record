@@ -303,23 +303,22 @@ tracker = f'''<div class="drawer-bg" id="drawer-bg" hidden></div>
 # "Fucked it": takes I got objectively wrong (idea by Lucas & Nikko). Each row jumps to where I
 # said it (red highlight) and links out to what actually happened.
 FUCKED = J('fuckedit.json') if os.path.exists(os.path.join(ROOT, 'fuckedit.json')) else []
-def fucked_row(f):
+def fucked_row(k, f):
     if f['id'] not in STORY_IDS:
         print(f"WARNING: fuckedit.json: {f['id']} is not a story id")
     t, u = f['src']
     return (f'<li><span class="xk" aria-hidden="true">✗</span><div class="cw"><span class="cl">{html.escape(f["label"])}</span>'
             f'<span class="ft">{html.escape(f["truth"])}</span><span class="cls">'
-            f'<a class="f-orig" href="#{f["id"]}">Where I said it · Issue {issue_of(f["id"])} ✗</a>'
+            f'<a class="f-orig" href="#{f["id"]}" data-fx="{k}">Where I said it · Issue {issue_of(f["id"])} ✗</a>'
             f'<a class="f-real" href="{html.escape(u)}" target="_blank" rel="noopener">What actually happened ↗</a>'
             f'</span><span class="fsrc">{html.escape(t)}</span></div></li>')
 if FUCKED:
     tracker += f'''
 <aside class="drawer fdrawer" id="fucked" aria-labelledby="h-fucked" aria-hidden="true" data-lenis-prevent>
   <button type="button" class="drawer-x" aria-label="Close">✕</button>
-  <h2 id="h-fucked">Fucked it</h2>
+  <div class="fhead"><h2 id="h-fucked">Fucked it</h2><span class="fcred">Idea by<br>Lucas &amp; Nikko</span></div>
   <p class="sub">Every take I got objectively wrong. Tap one to see where I said it, then what really happened.</p>
-  <ul class="calls fucked">{''.join(fucked_row(f) for f in FUCKED)}</ul>
-  <p class="fcred">Idea by Lucas &amp; Nikko</p>
+  <ul class="calls fucked">{''.join(fucked_row(k, f) for k, f in enumerate(FUCKED))}</ul>
 </aside>
 <button type="button" class="fucked-btn fab fab-l" aria-expanded="false" aria-controls="fucked" aria-label="Fucked it: {len(FUCKED)} takes I got wrong"><span class="fab-n">{len(FUCKED)}</span><span class="fab-t">FUCKED IT</span><span class="fab-ck" aria-hidden="true">✗</span></button>'''
 
@@ -481,6 +480,13 @@ if VIEWS:
     assets += ['views.css', 'views.js']
 for f in assets:
     page = page.replace(f'"{f}"', f'"{f}?v={ver(f)}"')
+# "Fucked it": mark only the sentences I got wrong, not the whole story
+for k, f in enumerate(FUCKED):
+    for q in f.get('quotes', []):
+        qh = html.escape(q, quote=False)
+        if qh not in page:
+            print(f'WARNING: fuckedit.json: quote not found: {q}')
+        page = page.replace(qh, f'<mark class="fx" data-fx="{k}">{qh}</mark>', 1)
 out = os.path.join(ROOT, PREVIEW) if PREVIEW else os.path.join(ROOT, 'index.html')
 open(out, 'w').write(page)
 print('built', len(arts), 'issues,', total, 'calls')
