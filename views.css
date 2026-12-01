@@ -196,3 +196,37 @@ body.v-stand #reactions,body.v-stand .controls,body.v-doom #reactions,body.v-one
 .rack .dossier .dust{position:absolute;bottom:-4px;border-radius:50%;background:#e9dcc0;pointer-events:none;z-index:4;opacity:0}
 @media (prefers-color-scheme:dark){.rack .dossier .dust{background:#8d7d5c}}
 .rack .dossier.waiting{opacity:0}
+
+/* ---------- Fucked it (idea by Lucas & Nikko): red stamp bottom left ---------- */
+.fab-l{left:14px;right:auto;color:#c8243b;border-color:#c8243b;transform:rotate(12deg);
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.94),inset 0 0 0 5.5px #c8243b,0 6px 16px rgba(0,0,0,.28)}
+.fab-l:active{transform:rotate(12deg) scale(.9)}
+.fab-l.away{transform:rotate(12deg) scale(.6)}
+.fab-l .fab-t{font-size:8px;letter-spacing:1.1px}
+.fab-l .fab-ck{background:#c8243b;left:-2px;right:auto;transform:rotate(-12deg)}
+.fdrawer h2{color:#c8243b;border-color:#c8243b;transform:rotate(3deg)}
+.fucked li{display:flex;align-items:flex-start;gap:10px;padding:11px 0}
+.fucked .xk{flex:none;width:22px;height:22px;border-radius:50%;background:#c8243b;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fucked .cw{flex:1;min-width:0}
+.fucked .cl{display:block;font-size:15px;font-weight:700}
+.fucked .ft{display:block;font-size:13.5px;line-height:1.35;color:#5b5e68;margin-top:3px}
+.fucked .cls{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.fucked li a{display:inline-flex;width:auto;margin:0;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;text-decoration:none}
+.fucked .f-orig{background:#fde7ea;color:#b0283c}
+.fucked .f-real{background:#111216;color:#fff}
+.fucked .fsrc{display:block;font-size:11.5px;color:#8a8d96;margin-top:5px}
+.fcred{font-family:MONO,monospace;font-weight:700;font-size:11px;letter-spacing:1.5px;color:#c8243b;text-align:right;margin:8px 0 0;text-transform:uppercase}
+/* the take you jumped to goes red, with a stamp, and stays red */
+.flash-red{animation:wrongflash 1.8s ease-out}
+.wrong-hl{outline:3px solid #c8243b!important;outline-offset:4px;border-radius:12px}
+.wrong-hl::after{content:"FUCKED IT";position:absolute;right:16px;top:-15px;z-index:12;border:2.5px solid #c8243b;color:#c8243b;background:rgba(255,255,255,.9);
+  font-family:MONO,monospace;font-weight:700;font-size:12px;letter-spacing:2px;padding:3px 8px;border-radius:4px;transform:rotate(-8deg);pointer-events:none}
+@keyframes wrongflash{0%,30%{background:#fde0e4;box-shadow:0 0 0 6px #fde0e4}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+@media (prefers-reduced-motion:reduce){.flash-red{animation:none}}
+@media (prefers-color-scheme:dark){
+  .fab-l{background:rgba(26,27,32,.95);color:#ff6b7f;border-color:#ff6b7f;box-shadow:inset 0 0 0 4px rgba(26,27,32,.95),inset 0 0 0 5.5px #ff6b7f,0 6px 16px rgba(0,0,0,.5)}
+  .fab-l .fab-ck{background:#ff6b7f;color:#0e0f12}
+  .fdrawer h2{color:#ff6b7f;border-color:#ff6b7f}
+  .fucked .ft{color:#a9acb6}.fucked .f-orig{background:#3b1a20;color:#ff9aa8}.fucked .f-real{background:#eceef2;color:#111216}
+  .wrong-hl::after{background:rgba(26,27,32,.92);color:#ff6b7f;border-color:#ff6b7f}.wrong-hl{outline-color:#ff6b7f!important}
+}

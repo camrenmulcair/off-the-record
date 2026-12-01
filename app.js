@@ -47,18 +47,21 @@
       history.replaceState(null,'',a.getAttribute('href'))},120);
   },true);
 
-  // Called it drawer (slides in from the side)
-  var drawer=$('#calls'), bg=$('#drawer-bg'), cbtn=$('.calls-btn'), lastFocus=null;
-  function openDrawer(){if(!drawer)return;lastFocus=d.activeElement;drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');bg.hidden=false;
-    requestAnimationFrame(function(){bg.classList.add('on')});if(cbtn)cbtn.setAttribute('aria-expanded','true');
-    if(window.otrLenis)window.otrLenis.stop();$('.drawer-x',drawer).focus()}
-  function closeDrawer(){if(!drawer||!drawer.classList.contains('open'))return;drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');bg.classList.remove('on');
-    setTimeout(function(){bg.hidden=true},250);if(cbtn)cbtn.setAttribute('aria-expanded','false');if(window.otrLenis)window.otrLenis.start();if(lastFocus)lastFocus.focus()}
-  if(cbtn)cbtn.addEventListener('click',function(){drawer.classList.contains('open')?closeDrawer():openDrawer()});
-  if(bg)bg.addEventListener('click',closeDrawer);
-  if(drawer)$('.drawer-x',drawer).addEventListener('click',closeDrawer);
+  // Called it / Fucked it drawers (pop-up cards)
+  var bg=$('#drawer-bg'), lastFocus=null, cur=null;
+  var pairs=[[$('#calls'),$('.calls-btn')],[$('#fucked'),$('.fucked-btn')]].filter(function(p){return p[0]});
+  function openDrawer(dr,btn){if(!dr)return;closeDrawer(true);lastFocus=d.activeElement;cur=[dr,btn];dr.classList.add('open');dr.setAttribute('aria-hidden','false');bg.hidden=false;
+    requestAnimationFrame(function(){bg.classList.add('on')});if(btn)btn.setAttribute('aria-expanded','true');
+    if(window.otrLenis)window.otrLenis.stop();$('.drawer-x',dr).focus()}
+  function closeDrawer(keep){if(!cur)return;var dr=cur[0],btn=cur[1];cur=null;dr.classList.remove('open');dr.setAttribute('aria-hidden','true');
+    if(keep===true)return;bg.classList.remove('on');
+    setTimeout(function(){if(!cur)bg.hidden=true},250);if(btn)btn.setAttribute('aria-expanded','false');if(window.otrLenis)window.otrLenis.start();if(lastFocus)lastFocus.focus()}
+  pairs.forEach(function(p){var dr=p[0],btn=p[1];
+    if(btn)btn.addEventListener('click',function(){dr.classList.contains('open')?closeDrawer():openDrawer(dr,btn)});
+    $('.drawer-x',dr).addEventListener('click',function(){closeDrawer()});});
+  if(bg)bg.addEventListener('click',function(){closeDrawer()});
   d.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
-  window.otrCloseDrawer=closeDrawer;
+  window.otrCloseDrawer=function(){closeDrawer()};
 
   // Share one story
   $$('.share').forEach(function(b){b.addEventListener('click',function(){
@@ -276,9 +279,9 @@
 // ---- the stamp button hides on the cover and sign-off; looping scenes pause off screen ----
 (function(){
   if(!('IntersectionObserver' in window))return;
-  var d=document,fab=d.querySelector('.fab'),hide=[d.getElementById('cover'),d.querySelector('.signoff')].filter(Boolean),on={};
-  if(fab&&hide.length){var io=new IntersectionObserver(function(en){en.forEach(function(x){on[hide.indexOf(x.target)]=x.isIntersecting});
-    fab.classList.toggle('away',Object.keys(on).some(function(k){return on[k]}))});hide.forEach(function(el){io.observe(el)})}
+  var d=document,fabs=[].slice.call(d.querySelectorAll('.fab')),hide=[d.getElementById('cover'),d.querySelector('.signoff')].filter(Boolean),on={};
+  if(fabs.length&&hide.length){var io=new IntersectionObserver(function(en){en.forEach(function(x){on[hide.indexOf(x.target)]=x.isIntersecting});
+    var aw=Object.keys(on).some(function(k){return on[k]});fabs.forEach(function(f){f.classList.toggle('away',aw)})});hide.forEach(function(el){io.observe(el)})}
   var pio=new IntersectionObserver(function(en){en.forEach(function(x){x.target.classList.toggle('paused',!x.isIntersecting)})},{rootMargin:'200px 0px'});
   [].slice.call(d.querySelectorAll('.bc,.gn,.cyintro')).forEach(function(el){pio.observe(el)});
 })();

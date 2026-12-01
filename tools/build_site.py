@@ -300,6 +300,29 @@ tracker = f'''<div class="drawer-bg" id="drawer-bg" hidden></div>
 </aside>
 <button type="button" class="calls-btn fab" aria-expanded="false" aria-controls="calls" aria-label="Called it: {total} predictions that came true"><span class="fab-n">{total}</span><span class="fab-t">CALLED IT</span><span class="fab-ck" aria-hidden="true">✓</span></button>'''
 
+# "Fucked it": takes I got objectively wrong (idea by Lucas & Nikko). Each row jumps to where I
+# said it (red highlight) and links out to what actually happened.
+FUCKED = J('fuckedit.json') if os.path.exists(os.path.join(ROOT, 'fuckedit.json')) else []
+def fucked_row(f):
+    if f['id'] not in STORY_IDS:
+        print(f"WARNING: fuckedit.json: {f['id']} is not a story id")
+    t, u = f['src']
+    return (f'<li><span class="xk" aria-hidden="true">✗</span><div class="cw"><span class="cl">{html.escape(f["label"])}</span>'
+            f'<span class="ft">{html.escape(f["truth"])}</span><span class="cls">'
+            f'<a class="f-orig" href="#{f["id"]}">Where I said it · Issue {issue_of(f["id"])} ✗</a>'
+            f'<a class="f-real" href="{html.escape(u)}" target="_blank" rel="noopener">What actually happened ↗</a>'
+            f'</span><span class="fsrc">{html.escape(t)}</span></div></li>')
+if FUCKED:
+    tracker += f'''
+<aside class="drawer fdrawer" id="fucked" aria-labelledby="h-fucked" aria-hidden="true" data-lenis-prevent>
+  <button type="button" class="drawer-x" aria-label="Close">✕</button>
+  <h2 id="h-fucked">Fucked it</h2>
+  <p class="sub">Every take I got objectively wrong. Tap one to see where I said it, then what really happened.</p>
+  <ul class="calls fucked">{''.join(fucked_row(f) for f in FUCKED)}</ul>
+  <p class="fcred">Idea by Lucas &amp; Nikko</p>
+</aside>
+<button type="button" class="fucked-btn fab fab-l" aria-expanded="false" aria-controls="fucked" aria-label="Fucked it: {len(FUCKED)} takes I got wrong"><span class="fab-n">{len(FUCKED)}</span><span class="fab-t">FUCKED IT</span><span class="fab-ck" aria-hidden="true">✗</span></button>'''
+
 # Best reactions
 rx = ''
 for r in reactions:

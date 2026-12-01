@@ -1,0 +1,139 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:PF;font-weight:900;src:url(../fonts/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:PF;font-weight:700;font-style:italic;src:url(../fonts/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:MONO;font-weight:700;src:url(../fonts/ibm-plex-mono-latin-700-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#eceef2;padding:18px;width:480px;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#111216}
+.page{background:#fff;border-radius:26px;padding:22px 20px 14px}
+.m2{position:relative;text-align:center;margin-bottom:16px}
+.m2 .lg{display:flex;justify-content:center;margin-bottom:8px}
+.m2 .box{border-top:3px double #111;border-bottom:1px solid #111;padding:8px 0 9px}
+.m2 .t{font-family:PF;font-weight:900;font-size:42px;letter-spacing:-1px;line-height:1}
+.m2 .tg{font-family:PF;font-style:italic;font-weight:700;font-size:15px;color:#555;margin-top:5px}
+.m2 .il{font-size:12.5px;font-weight:700;color:#8a8a8e;letter-spacing:1px;margin-top:8px}
+.stamp{position:absolute;right:-6px;top:30px;transform:rotate(-9deg);border:2.5px solid #c8243b;color:#c8243b;font-family:MONO;font-weight:700;font-size:11.5px;letter-spacing:2px;padding:3px 8px;background:rgba(255,255,255,.55);mix-blend-mode:multiply;border-radius:3px}
+.brk{background:#141416;border-radius:16px;padding:12px 14px 14px;color:#fff;margin-bottom:16px}
+.brk .lab{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.2px;background:#e5384f;color:#fff;padding:3px 8px;border-radius:5px}
+.brk .tag{margin-left:6px;background:#3b1a20;color:#ff9aa8}
+.sec{font-size:24px;font-weight:700;margin:4px 0 2px}
+.story{padding:11px 0;border-top:1px solid #e2e4ea}
+.sec+.story{border-top:0}
+.src{display:flex;gap:6px;align-items:center}
+.tag,.pick{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 6px;border-radius:4px}
+.tag.o{background:#fde7ea;color:#b0283c}
+.tag.a{background:#f3e6f7;color:#6e2a85}
+.pick{background:#fff4d1;color:#7a5400}
+.story h3{font-size:19px;line-height:1.2;margin:5px 0 0}
+.dek{font-size:15.5px;font-weight:600;color:#33353c;margin:4px 0 0;line-height:1.3}
+.bl{font-size:14px;color:#6b6e78;margin:6px 0 0;line-height:1.4}
+.brk .dek{color:#e8e8ec}.brk .bl{color:#a9a9b0}
+.score{border:1.5px solid #cfe6d9;background:#f2faf5;border-radius:16px;padding:4px 14px;margin:6px 0 4px}
+.row{display:flex;gap:10px;padding:10px 0;border-top:1px solid #dcefe3}.row:first-child{border-top:0}
+.ck{flex:none;width:22px;height:22px;border-radius:50%;background:#1f7a4d;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.row b{display:block;font-size:15.5px}.row span{font-size:13.5px;color:#4b5a51;line-height:1.4;display:block;margin-top:2px}
+.foot{font-size:12px;color:#8a8a8e;text-align:center;padding:12px 0 2px;border-top:1px solid #e2e4ea;margin-top:10px}
+.k{font-weight:700;color:#111216}.brk .k{color:#fff}.row .k{color:#17241c}.bl em,.row em{font-style:italic}
+.brk h3{font-family:PF;font-style:italic;font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.2px;margin:10px 0 0}
+.brk .dek{margin-top:9px}
+.dl{font-family:MONO;font-weight:700;font-size:11.5px;letter-spacing:1px;color:#e5384f;font-style:normal}.brk .dl{color:#ff5a70}
+.chat{background:#efeae2;border-radius:16px;padding:10px 12px 12px;margin:14px 0 4px;display:flex;flex-direction:column;gap:6px}
+.chat .lb{font-family:MONO;font-weight:700;font-size:11px;letter-spacing:1px;color:#6b6e78}
+.bub{max-width:82%;padding:7px 10px;border-radius:10px;font-size:14.5px;line-height:1.3;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub.l{background:#fff;align-self:flex-start}.bub.l .nm{display:block;font-size:12.5px;font-weight:700;color:#b5532f;margin-bottom:2px}
+.bub.r{background:#d9fdd3;align-self:flex-end}
+.sig{font-family:PF;font-style:italic;font-weight:700;font-size:28px;text-align:right;margin-top:14px}
+.burn{font-family:MONO;font-weight:700;font-size:11px;letter-spacing:2px;color:#c8243b;text-align:center;border-top:1px dashed #c8243b;padding:8px 0 2px;margin-top:6px}
+.tag.g{background:#e3f4f4;color:#0b6366}
+.tag.c{background:#e3f3ea;color:#1f7a4d}.brk .tag.c{background:#163a28;color:#7fe0ad}
+.gw{font-family:MONO;font-weight:700;font-size:11px;letter-spacing:1px;color:#0f8b8d;margin:5px 0 0}
+.more{margin-top:6px}.more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;letter-spacing:.3px;color:#0b6366;background:#e3f4f4;border-radius:999px;padding:4px 11px}.more summary::-webkit-details-marker{display:none}.more summary::after{content:"\25BE";font-size:11px}.more[open] summary::after{content:"\25B4"}.more .mc,.more[open] .mo{display:none}.more[open] .mc{display:inline}.more[open] summary{margin-bottom:2px}
+.disc{background:#f2f3f5;border:1.5px solid #d5d7dd;border-radius:14px;padding:10px 13px 12px;margin:10px 0 2px}
+.disc .lb{display:inline-block;font-family:MONO;font-weight:700;font-size:11px;letter-spacing:2px;color:#fff;background:#4b4e57;padding:2px 7px;border-radius:4px}
+.disc p{font-size:13.5px;line-height:1.4;color:#4b4e57;margin:7px 0 0}
+.disc strong{color:#111216}
+.hcm{font-family:MONO;font-weight:700;font-size:11px;letter-spacing:2px;color:#39ff6a;text-shadow:0 0 8px rgba(57,255,106,.6);margin:8px 0 -1px;display:inline-block;background:#0b0f0c;padding:3px 7px;border-radius:4px}.brk .hcm{color:#39ff6a;text-shadow:none;margin-top:10px}
+.tag.cy{font-family:MONO;background:#0b0f0c;color:#39ff6a;letter-spacing:1px}.brk .tag.cy{background:#0b0f0c;color:#39ff6a;box-shadow:inset 0 0 0 1px #2a8a45}
+.tag.fi{background:#fff0e0;color:#c2410c}
+.tag.s{background:#ececef;color:#4b4e57}
+.tag.gnt{background:#e3f0fc;color:#145fa0}
+.gw.gnw{color:#1a7fd4}
+</style></head><body>
+<div class="page">
+
+<div class="m2">
+  <div class="lg"><svg width="44" height="44" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="20" fill="#fff" stroke="#111" stroke-width="4"/><rect x="16" y="22" width="56" height="13" rx="1.5" fill="#111"/><rect x="16" y="41" width="68" height="18" rx="1.5" fill="#e5384f"/><text x="22" y="55" font-family="MONO" font-weight="700" font-size="14" fill="#fff" letter-spacing="2">OTR</text><rect x="16" y="65" width="46" height="13" rx="1.5" fill="#111"/></svg></div>
+  <div class="box"><div class="t">Off the Record</div><div class="tg">What your feed won't tell you</div></div>
+  <div class="il">ISSUE NO. 11 · TUE, DEC 1, 2026</div>
+  <div class="stamp">NOT FOR DISTRIBUTION</div>
+</div>
+
+<div class="brk">
+  <span class="lab">BREAKING</span><span class="tag cy">Cyber attack</span><span class="tag">Opinion</span>
+  <h3>HAPPY CYBER MONTH, CANADA: It's Our Turn</h3>
+  <p class="dek">Ottawa confirms hackers took data from federal networks. If your information was in it, they say they'll let you know.</p>
+  <p class="bl"><span class="dl">OTTAWA —</span> On <strong class="k">Dec. 1</strong>, Prime Minister <strong class="k">Mark Carney</strong> confirmed that data was compromised in a <strong class="k">suspected AI-enabled cyberattack</strong> on federal government networks, and Ottawa warned that some <strong class="k">public websites may go offline</strong>. Foreign Affairs Minister <strong class="k">Anita Anand</strong> confirmed a breach of <strong class="k">NEXCOL</strong>, the online system for <strong class="k">export permits, including military goods</strong>, which was taken offline. Ottawa says it will <strong class="k">notify anyone whose information was affected</strong>, but hasn't said how many people or what kind of data. Global Affairs was already hacked in <strong class="k">January 2022</strong> and again in <strong class="k">2023–24</strong>, when employees' personal information was stolen. <em>Third time at the same department. The hackers have a key, and Ottawa is still changing the welcome mat. Assume your information was taken and watch for phishing that looks like it came from the government.</em></p>
+</div>
+
+<div class="sec" style="color:#d97706">Foreign Affairs</div>
+<div class="story">
+<div class="src"><span class="tag o">Opinion</span></div>
+  <h3>The Houthis Wanted a War With Saudi Arabia. Now They Get Pakistan Too.</h3>
+  <p class="dek">Article 5, Mecca Edition: the three-country pact sends its first troops.</p>
+  <p class="bl"><span class="dl">ISLAMABAD —</span> Pakistan's army said on <strong class="k">Nov. 29</strong> that it sent troops to <strong class="k">Saudi Arabia</strong> the day before, right after a meeting in Islamabad of the <strong class="k">Mecca Alliance for Defence</strong>, the pact between <strong class="k">Pakistan, Saudi Arabia and Turkey</strong> that treats an attack on one as an attack on all. It didn't say how many soldiers or for how long. Pakistani troops have trained Saudi forces since <strong class="k">1982</strong>, and Reuters reported in October that <strong class="k">30,000 to 40,000</strong> were already there, but this is the <strong class="k">first deployment under the new pact</strong>. Egypt pledged air defences a month ago. <em>The Houthis picked a fight with Riyadh and now face a nuclear-armed army's soldiers on the Saudi side of the border. Expect Turkey to be next.</em></p>
+</div>
+<div class="story">
+<div class="src"><span class="tag o">Opinion</span></div>
+  <h3>Draft the Leather Jacket</h3>
+  <p class="dek">A Korean War law to rehire a CEO: Trump's Pentagon floated wartime powers to get Jensen Huang back at Nvidia.</p>
+  <p class="bl"><span class="dl">WASHINGTON —</span> The Washington Post reports that Defense Secretary <strong class="k">Pete Hegseth</strong> and Deputy Secretary <strong class="k">Steve Feinberg</strong> discussed using the <strong class="k">Defense Production Act</strong> against <strong class="k">Nvidia's board</strong> before it reinstated Huang on <strong class="k">Nov. 23</strong>. The Pentagon says it <strong class="k">"never happened."</strong> For the group chat: the DPA is a <strong class="k">1950</strong> law passed for the <strong class="k">Korean War</strong>. It lets the president order companies to <strong class="k">put national-defence production first</strong>, and Trump used it in <strong class="k">2020</strong> to make <strong class="k">GM build ventilators</strong>. It says nothing about who a company hires as CEO. The board's own statement credits <strong class="k">"input from senior levels of the United States government,"</strong> Trump says he <strong class="k">"convinced"</strong> it, and the stock closed <strong class="k">more than 30% higher</strong>. <em>A wartime law to pick a CEO. Nvidia is now a defence asset, and they're treating it like one.</em></p>
+</div>
+<div class="story">
+<div class="src"><span class="tag o">Opinion</span></div>
+  <h3>Ghost Strikes: Who's Bombing Somalia? Pssst, Check the Shared Runway</h3>
+  <p class="dek">The UAE bombs Somalia from a base it shares with the US. Washington looks away.</p>
+  <p class="bl"><span class="dl">BOSASO, SOMALIA —</span> A <strong class="k">Guardian investigation</strong> published <strong class="k">Nov. 30</strong> found <strong class="k">undeclared UAE drone strikes</strong> in Puntland, flown from the Emirati base at <strong class="k">Bosaso airport</strong>, where the US runs an <strong class="k">intelligence command centre</strong> with Africom and the CIA. On <strong class="k">Nov. 10</strong>, a strike near Bosaso killed <strong class="k">two frankincense collectors, aged 28 and 25</strong>. Africom says it <strong class="k">"did not conduct a strike"</strong> that day, and the UAE declined to respond. Puntland officials say the two countries coordinate their targets. Africom's last declared strike on IS-Somalia was on <strong class="k">May 6</strong>, but it has declared <strong class="k">104 strikes in Somalia in 2026</strong>, against <strong class="k">51 in the whole Biden presidency</strong>. <em>Psst, it's the UAE and the US. When nobody claims a strike, nobody has to count the dead.</em></p>
+</div>
+
+<div class="sec" style="color:#8e3fa6;margin-top:12px">Markets</div>
+<div class="story">
+<div class="src"><span class="pick">&#9733; Editor's Pick</span><span class="tag o">Opinion</span></div>
+  <h3>Every Port Is a Target: The Houthis Aim at Saudi Arabia's Last Exit</h3>
+  <p class="dek">Hormuz is shut. The Red Sea ports carry about 4% of the world's oil, and the Houthis just named them all.</p>
+  <p class="bl"><span class="dl">JEDDAH —</span> On <strong class="k">Nov. 29</strong>, Houthi spokesman <strong class="k">Yahya Saree</strong> said the port of <strong class="k">Jeddah and all Saudi ports on the Red Sea</strong> are targets, after the Saudi-led coalition struck Houthi-held <strong class="k">Hodeidah</strong>. With <strong class="k">Hormuz</strong> largely closed to Saudi traffic, Riyadh pumps about <strong class="k">4 million barrels a day</strong> across the country to <strong class="k">Yanbu</strong> on the Red Sea, about <strong class="k">4% of global oil supply</strong>, per Reuters. About <strong class="k">12%</strong> of the world's seaborne oil passes <strong class="k">Bab el-Mandeb</strong>, at the Houthi end of the Red Sea. The Houthis already claimed a hit on <strong class="k">Jazan port</strong> last week; no strike on Jeddah or Yanbu is confirmed yet. Brent is around <strong class="k">$92</strong>. <em>They will hit them. When they do, Japan and Korea feel it first, and your gas bill right after.</em></p>
+</div>
+<div class="story">
+<div class="src"><span class="tag o">Opinion</span></div>
+  <h3>Seven and Counting: The Debt Crash Has an Address in Indiana</h3>
+  <p class="dek">Closed for the holidays: the biggest US bank failure in two years, with a $1.83 billion hole.</p>
+  <p class="bl"><span class="dl">EVANSVILLE, IND. —</span> On <strong class="k">Friday, Nov. 27</strong>, regulators closed <strong class="k">United Fidelity Bank</strong>, an Indiana lender with about <strong class="k">$6 billion</strong> in assets, and handed it to the <strong class="k">FDIC</strong>. <strong class="k">First Citizens</strong> took over its deposits and branches. It's the <strong class="k">biggest US bank failure since 2024</strong> and the <strong class="k">seventh of 2026</strong>, and ratings agency KBRA blames <strong class="k">commercial real estate</strong> loans. The scale: the FDIC expects the failure to cost its deposit insurance fund <strong class="k">$1.83 billion</strong>, about <strong class="k">34% of everything customers held at the bank</strong>, per Breakingviews. For every dollar on deposit, about a third was a hole. <em>Seven banks this year, and the biggest one yet went down while you were Black Friday shopping. I said debt would do it. It's doing it.</em></p>
+</div>
+<div class="story">
+<div class="src"><span class="tag o">Opinion</span></div>
+  <h3>Oracle's Debt Bill Comes Due: Wall Street Prices Larry's Empire Like Junk</h3>
+  <p class="dek">Over $120 billion borrowed for AI data centres, and the cost of insuring it just hit a record.</p>
+  <p class="bl"><span class="dl">AUSTIN, TX —</span> Oracle has more than <strong class="k">$120 billion</strong> of debt outstanding (Reuters) and sold another <strong class="k">$10 billion</strong> of bonds in early November, paying coupons <strong class="k">up to 8.65%</strong>. Bonds it sold in February at <strong class="k">6.7%</strong> now trade like <strong class="k">8.3%</strong> debt. The cost of insuring its debt against default hit a <strong class="k">record</strong> last week, up about <strong class="k">73% in three months</strong>, a price that treats an <strong class="k">investment-grade</strong> company like <strong class="k">junk</strong>. It plans <strong class="k">$90 to $95 billion</strong> of capital spending this year while burning cash (<strong class="k">−$5.4 billion</strong> of free cash flow last quarter), and the stock is down about <strong class="k">47% in a year</strong>. <em>Oracle is borrowing to build data centres for AI customers who are borrowing too. That's Death by Debt with a logo on it, and the bonds are already in your retirement fund.</em></p>
+</div>
+
+<div class="sec" style="color:#0f8b8d;margin-top:12px">Bread and Circuses</div>
+<div class="story bc" data-kind="sports" data-writer="Camren">
+<div class="src"><span class="tag g">Editor</span><span class="tag o">Opinion</span></div>
+  <h3>16-5 and the Haters Are Still Checking the Schedule</h3>
+  <p class="dek">First in the East, an NBA Cup group win, and a 41-year-old LeBron who won't slow down.</p>
+  <p class="gw">Written by: Camren</p>
+  <p class="bl"><span class="dl">PHILADELPHIA —</span> The Sixers are <strong class="k">16-5</strong> and <strong class="k">first in the Eastern Conference</strong> at the quarter mark. They won <strong class="k">NBA Cup Group B</strong> at 3-1 after a <strong class="k">111-87</strong> blowout in Indiana on <strong class="k">Nov. 27</strong>, where <strong class="k">LeBron James</strong> had his <strong class="k">fifth straight 20-point game</strong>. At <strong class="k">41</strong>, he has a triple-double against Miami and is now <strong class="k">third all-time in assists</strong>. <strong class="k">Tyrese Maxey</strong> is scoring <strong class="k">24.9 a game</strong> and sits <strong class="k">10th on the MVP ladder</strong>, and they're doing it with <strong class="k">Jaylen Brown</strong> out with a hamstring strain and <strong class="k">Joel Embiid</strong> still on load management. Some in Philly say the record flatters them. <em>Let them nitpick. First place with your second-best player on the bench is a warning, not a fluke. The Process finally has a closer.</em></p>
+</div>
+<div class="sec" style="color:#1f7a4d;margin-top:12px">Last Week's Call</div>
+<div class="score">
+  <div class="row"><div class="ck">&#10003;</div><div><b>Freezing rain winter</b><span>Called it in Issue 4: El Niño means rain and ice, not snow. Montreal made it through November with <strong class="k">no measurable snow</strong>, the latest first snowfall in at least <strong class="k">150 years</strong>, and woke up to <strong class="k">freezing rain</strong> under a warning on <strong class="k">Nov. 27</strong>. <em>Rain all month, ice to finish it. The Ice Storm of '98 is gonna look like peanuts. Prepare ;)</em></span></div></div>
+</div>
+<ul class="tnotes" hidden>
+  <li data-tag="NEW">Fucked It: every take I got wrong (idea by Lucas &amp; Nikko)</li>
+  <li data-tag="BREAKING">Canada's federal networks hacked</li>
+  <li data-tag="CALLED IT">Freezing rain winter</li>
+</ul>
+<div class="sig">— C.</div>
+<div class="burn">BURN AFTER READING · ISSUE NO. 11</div>
+</div>
+</body>
+</html>

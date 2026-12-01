@@ -68,7 +68,7 @@
   // Jump to a call row or a story: show its issue, close the pop-up, then after the
   // drawer has closed scroll the target under the bar, unredact it, flash it green and
   // keep the hash in sync.
-  function jumpTo(id, delay) {
+  function jumpTo(id, delay, red) {
     if (window.otrCloseDrawer) window.otrCloseDrawer();
     if (!body.classList.contains('v-doom')) {
       var n = issueOf(id);
@@ -87,10 +87,13 @@
       var y = Math.max(0, absTop(el) - barH() - 24);
       if (window.otrLenis) window.otrLenis.scrollTo(y, { duration: 0.9 });
       else window.scrollTo({ top: y, behavior: 'smooth' });
-      el.classList.remove('flash');
+      var cls = red ? 'flash-red' : 'flash';
+      $$('.wrong-hl').forEach(function (w) { w.classList.remove('wrong-hl'); });
+      el.classList.remove(cls);
       void el.offsetWidth; // restart the animation if it is already playing
-      el.classList.add('flash');
-      setTimeout(function () { el.classList.remove('flash'); }, 2100);
+      el.classList.add(cls);
+      if (red) el.classList.add('wrong-hl'); // stays red (with a FUCKED IT stamp) until the next jump
+      setTimeout(function () { el.classList.remove(cls); }, 2100);
       history.replaceState(null, '', '#' + id);
     }, delay == null ? 350 : delay);
   }
@@ -304,7 +307,7 @@
     var jid = jl ? jumpable(jl.getAttribute('href')) : null;
     if (jid) {
       e.preventDefault(); e.stopPropagation();
-      jumpTo(jid);
+      jumpTo(jid, null, !!jl.closest('#fucked'));
       return;
     }
     var a = e.target && e.target.closest ? e.target.closest('a[href^="#issue-"]') : null;
