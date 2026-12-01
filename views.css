@@ -201,7 +201,8 @@ body.v-stand #reactions,body.v-stand .controls,body.v-doom #reactions,body.v-one
 .fab-l{left:14px;right:auto;color:#c8243b;border-color:#c8243b;transform:rotate(12deg);
   box-shadow:inset 0 0 0 4px rgba(255,255,255,.94),inset 0 0 0 5.5px #c8243b,0 6px 16px rgba(0,0,0,.28)}
 .fab-l:active{transform:rotate(12deg) scale(.9)}
-.fab-l.away{transform:rotate(12deg) scale(.6)}
+.fab.fx-away{opacity:0;pointer-events:none;transform:rotate(-12deg) scale(.6)}
+.fab-l.away,.fab-l.fx-away{transform:rotate(12deg) scale(.6)}
 .fab-l .fab-t{font-size:8px;letter-spacing:1.1px}
 .fab-l .fab-ck{background:#c8243b;left:-2px;right:auto;transform:rotate(-12deg)}
 .fdrawer h2{color:#c8243b;border-color:#c8243b;transform:rotate(3deg)}
@@ -226,7 +227,6 @@ mark.fx.on.first::before{content:"FUCKED IT";display:inline-block;margin:0 6px 0
 .brk mark.fx.on{background:rgba(255,90,112,.4);box-shadow:0 0 0 2px #ff5a70}
 @keyframes fxflash{0%,35%{background:rgba(229,56,79,.6)}100%{background:rgba(229,56,79,.22)}}
 @media (prefers-reduced-motion:reduce){mark.fx.on{animation:none}}
-@keyframes wrongflash{0%,30%{background:#fde0e4;box-shadow:0 0 0 6px #fde0e4}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 @media (prefers-reduced-motion:reduce){.flash-red{animation:none}}
 @media (prefers-color-scheme:dark){
   .fab-l{background:rgba(26,27,32,.95);color:#ff6b7f;border-color:#ff6b7f;box-shadow:inset 0 0 0 4px rgba(26,27,32,.95),inset 0 0 0 5.5px #ff6b7f,0 6px 16px rgba(0,0,0,.5)}

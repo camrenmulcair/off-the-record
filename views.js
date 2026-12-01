@@ -65,6 +65,42 @@
     return parseInt(m[1] || m[2], 10);
   }
 
+
+  // "Fucked it": put a wrong sentence on screen. Story cards are sticky and stack, so aim for
+  // 40% down the screen, but never scroll past the point where the card sticks (after that the
+  // next card slides over it).
+  function aimAtMark(card, mark, instant) {
+    var vh = window.innerHeight;
+    var stickTop = parseFloat(getComputedStyle(card).top);
+    if (isNaN(stickTop)) stickTop = 64;
+    // offsetTop of a stuck sticky card reports where it is stuck, not where it sits in the page:
+    // measure both with the card briefly unstuck
+    var prev = card.style.position;
+    card.style.position = 'static'; // not relative: its sticky top offset would shift it
+    var sy = window.pageYOffset, T = card.getBoundingClientRect().top + sy, M = mark.getClientRects()[0].top + sy;
+    card.style.position = prev;
+    var markRel = M - T;
+    var y = M - Math.round(vh * 0.4);
+    var stickAt = T - stickTop;
+    if (y > stickAt) y = stickAt;
+    // a tall card sticks with its top off screen; then the sentence must still sit below the bar
+    if (markRel + stickTop < barH() + 30) y = Math.min(y, M - barH() - 40);
+    y = Math.max(0, Math.round(y));
+    if (instant) {
+      if (window.otrLenis) window.otrLenis.scrollTo(y, { immediate: true, force: true });
+      window.scrollTo(0, y);
+    } else if (window.otrLenis) window.otrLenis.scrollTo(y, { duration: 0.9 });
+    else window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+  function markVisible(mark) {
+    var r = mark.getClientRects()[0];
+    if (!r) return false;
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    if (y < barH() || y > window.innerHeight - 10) return false;
+    var hit = document.elementFromPoint(Math.max(1, Math.min(window.innerWidth - 2, x)), y);
+    return !!hit && (hit === mark || mark.contains(hit) || hit.contains(mark));
+  }
+
   // Jump to a call row or a story: show its issue, close the pop-up, then after the
   // drawer has closed scroll the target under the bar, unredact it, flash it green and
   // keep the hash in sync.
@@ -87,15 +123,22 @@
       var marks = red != null && red !== false ? $$('mark.fx[data-fx="' + red + '"]', el) : [];
       $$('mark.fx.on').forEach(function (m) { m.classList.remove('on'); });
       var aim = marks[0] || el;
-      // a wrong sentence sits low on screen, so a stacked card sliding over can't cover it
-      var y = Math.max(0, marks[0] ? Math.min(absTop(aim) - window.innerHeight + 300, absTop(el) - (parseInt(el.style.top, 10) || 64)) : absTop(aim) - barH() - 24); // never past the point where the next card slides over
-      if (window.otrLenis) window.otrLenis.scrollTo(y, { duration: 0.9 });
-      else window.scrollTo({ top: y, behavior: 'smooth' });
+      if (marks.length) {
+        aimAtMark(el, marks[0], false);
+        // layout keeps moving while the view switches and the smooth scroll runs: check, then correct
+        [1100, 1700].forEach(function (t) {
+          setTimeout(function () { if (!markVisible(marks[0])) aimAtMark(el, marks[0], true); }, t);
+        });
+      } else {
+        var y = Math.max(0, absTop(aim) - barH() - 24);
+        if (window.otrLenis) window.otrLenis.scrollTo(y, { duration: 0.9 });
+        else window.scrollTo({ top: y, behavior: 'smooth' });
+      }
       if (marks.length) {
         // only the wrong sentences go red (with a FUCKED IT tag), and stay red until the next jump
         marks.forEach(function (m, i) { m.classList.add('on'); if (i === 0) m.classList.add('first'); });
         // the stamps step aside for a few seconds so they don't cover the tag
-        $$('.fab').forEach(function (f) { f.classList.add('away'); setTimeout(function () { f.classList.remove('away'); }, 3500); });
+        $$('.fab').forEach(function (f) { f.classList.add('fx-away'); clearTimeout(f._fxT); f._fxT = setTimeout(function () { f.classList.remove('fx-away'); }, 3500); });
       } else {
         el.classList.remove('flash');
         void el.offsetWidth; // restart the animation if it is already playing
